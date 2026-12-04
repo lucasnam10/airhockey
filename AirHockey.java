@@ -3,7 +3,11 @@ import java.awt.Font;
 import java.awt.Graphics;
 
 public class AirHockey {
-    
+
+    //Array of objects (increases with each round)
+    private Puck[] pucks;
+    private int roundNum;
+     
     //Instace variables. Game is either start, playing or end
     private String gameState;
     private Font titleFont, textFont, promptFont;
@@ -11,7 +15,15 @@ public class AirHockey {
 
     //Always start the game upon calling AirHockey
     public AirHockey() {
+        //Starts at the start screen
         gameState = "start";
+
+        //Initialize puck with 3 slots and assign 
+        pucks = new Puck[3];
+        for(int i = 0; i<pucks.length; i++ ){
+            pucks[i] = new Puck()
+        }
+
 
         //Initialize reused fonts and colors
         titleFont = new Font("Arial", Font.BOLD, 58);

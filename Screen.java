@@ -27,7 +27,6 @@ public class Screen extends JPanel implements KeyListener {
         
 	}
 
-
     //set the size of the JPanel container
 	@Override
 	public Dimension getPreferredSize(){
@@ -43,11 +42,10 @@ public class Screen extends JPanel implements KeyListener {
         game.draw(g);
 	}
 
-
         @Override
-        public void keyPressed(KeyEvent e) {
-        
-       }
+        public void keyPressed(KeyEvent e) {  
+
+        }
     
     // Required KeyListener interface methods
     @Override public void keyTyped(KeyEvent e) {}
