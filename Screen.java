@@ -10,34 +10,28 @@ import java.awt.event.KeyEvent;
 
 public class Screen extends JPanel implements KeyListener {
 
-
-
-
 	// instance variables
-    SlotMachine slotMachineObj;
-
+    private AirHockey game;
 
 	// Initialization Constructor
 	public Screen() {
-             setFocusable(true);
-             setLayout(null);
+        setFocusable(true);
+        setLayout(null);
 
-
-             // Set up KeyListening. requestFocusInWindow() directs focus to the current (this) JPanel
-             this.requestFocusInWindow();
-             this.addKeyListener(this);
+    // Set up KeyListening. requestFocusInWindow() directs focus to the current (this) JPanel
+    this.requestFocusInWindow();
+    this.addKeyListener(this);
 	    
-            // instantiate/initialize objects
-            
-            slotMachineObj = new SlotMachine(100); //starting score of 100
-
+    // instantiate/initialize objects
+    game = new AirHockey();
+        
 	}
 
 
     //set the size of the JPanel container
 	@Override
 	public Dimension getPreferredSize(){
-	    return new Dimension(800,600);
+	    return new Dimension(1000,600);
 	}
 	
     // Call the draw methods
@@ -46,26 +40,13 @@ public class Screen extends JPanel implements KeyListener {
 	    super.paintComponent(g);
         // Call the draw methods
 
-        slotMachineObj.drawMachine(g);
-       
-
-
+        game.draw(g);
 	}
 
 
         @Override
         public void keyPressed(KeyEvent e) {
-            if (slotMachineObj.keepPlaying() == true){
-                // Triggers spin when spacebar is pressed
-                if (e.getKeyCode() == 32) {   // or whatever key you want to use for your spin key
-                    slotMachineObj.play();
-                }
-        // Invoke paintComponent() to refresh the JPanel
-        repaint();
-            }else{
-                System.out.println("out of money");
-            }
-            
+        
        }
     
     // Required KeyListener interface methods
